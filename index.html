@@ -8,357 +8,279 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#f4d69a;
+--white:#fffafc;
+--pink:#f5c4df;
+--purple:#a98bd5;
 }
 
-:root {
-    --gold: #f4d69a;
-    --white: #fffafc;
-    --pink: #f5c4df;
-    --purple: #a98bd5;
+body{
+min-height:100vh;
+font-family:'Poppins',sans-serif;
+color:var(--white);
+background:
+radial-gradient(ellipse at 50% 0%,#39245e 0%,transparent 55%),
+linear-gradient(145deg,#090719,#17102f 55%,#090719);
+overflow-x:hidden;
 }
 
-body {
-    min-height: 100vh;
-    font-family: 'Poppins', sans-serif;
-    color: var(--white);
-    background:
-        radial-gradient(ellipse at 50% 0%, #39245e 0%, transparent 55%),
-        linear-gradient(145deg, #090719, #17102f 55%, #090719);
-    overflow-x: hidden;
+.stars{
+position:fixed;inset:0;
+pointer-events:none;overflow:hidden;z-index:0;
 }
 
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
+.star{
+position:absolute;width:2px;height:2px;
+background:white;border-radius:50%;
+animation:twinkle 3s infinite ease-in-out;
 }
 
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
+@keyframes twinkle{
+0%,100%{opacity:.2;transform:scale(.7)}
+50%{opacity:1;transform:scale(1.5)}
 }
 
-@keyframes twinkle {
-    0%,100% { opacity: .2; transform: scale(.7); }
-    50% { opacity: 1; transform: scale(1.5); }
+.moon{
+position:fixed;top:25px;right:25px;
+font-size:48px;color:#fff0c6;
+filter:drop-shadow(0 0 20px #f5dba0);
+z-index:1;
 }
 
-.moon {
-    position: fixed;
-    top: 35px;
-    right: 35px;
-    font-size: 55px;
-    color: #fff0c6;
-    filter: drop-shadow(0 0 20px #f5dba0);
-    animation: moonGlow 4s infinite alternate;
-    z-index: 1;
+.page{
+display:none;position:relative;z-index:2;
+min-height:100vh;padding:35px 20px;
+align-items:center;justify-content:center;
+flex-direction:column;text-align:center;
 }
 
-@keyframes moonGlow {
-    from { filter: drop-shadow(0 0 10px #f5dba0); }
-    to { filter: drop-shadow(0 0 35px #f5dba0); }
+.page.active{display:flex}
+
+h1,h2{
+font-family:'Cormorant Garamond',serif;
+font-weight:600;
 }
 
-.page {
-    display: none;
-    position: relative;
-    z-index: 2;
-    min-height: 100vh;
-    padding: 35px 20px;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
+.gold{color:var(--gold)}
+
+.subtitle{
+color:#d9cce9;font-size:12px;
+letter-spacing:2px;margin-top:12px;
 }
 
-.page.active {
-    display: flex;
+.card{
+width:100%;max-width:450px;
+padding:30px 22px;
+border:1px solid rgba(244,214,154,.3);
+border-radius:24px;
+background:rgba(255,255,255,.065);
+backdrop-filter:blur(14px);
+box-shadow:0 0 45px rgba(146,105,204,.12);
 }
 
-h1, h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 600;
+.lock-icon{font-size:48px;margin-bottom:12px}
+
+.pin-display{
+display:flex;justify-content:center;
+gap:13px;margin:25px 0;
 }
 
-.gold {
-    color: var(--gold);
+.pin-dot{
+width:13px;height:13px;
+border:1px solid var(--gold);
+border-radius:50%;
 }
 
-.subtitle {
-    color: #d9cce9;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-top: 12px;
+.pin-dot.filled{
+background:var(--gold);
+box-shadow:0 0 12px var(--gold);
 }
 
-.card {
-    width: 100%;
-    max-width: 450px;
-    padding: 30px 22px;
-    border: 1px solid rgba(244,214,154,.3);
-    border-radius: 24px;
-    background: rgba(255,255,255,.065);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 0 45px rgba(146,105,204,.12);
+.keypad{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;max-width:280px;margin:auto;
 }
 
-.lock-icon {
-    font-size: 48px;
-    margin-bottom: 12px;
+.key{
+height:58px;border-radius:15px;
+border:1px solid rgba(255,255,255,.15);
+color:white;background:rgba(255,255,255,.08);
+font-size:20px;cursor:pointer;
 }
 
-.pin-display {
-    display: flex;
-    justify-content: center;
-    gap: 13px;
-    margin: 25px 0;
+.key:active{background:rgba(244,214,154,.3)}
+
+.message{
+min-height:24px;color:#ffb8ca;
+font-size:12px;margin-top:15px;
 }
 
-.pin-dot {
-    width: 13px;
-    height: 13px;
-    border: 1px solid var(--gold);
-    border-radius: 50%;
-    transition: .2s;
+.main-title{
+font-size:clamp(43px,10vw,65px);
+line-height:1.05;margin-bottom:12px;
 }
 
-.pin-dot.filled {
-    background: var(--gold);
-    box-shadow: 0 0 12px var(--gold);
+.birthday-icon{font-size:55px;margin-bottom:15px}
+
+.countdown-card{
+margin:28px 0;padding:20px 12px;
+width:100%;max-width:420px;
+border:1px solid rgba(244,214,154,.3);
+border-radius:20px;background:rgba(255,255,255,.06);
 }
 
-.keypad {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    max-width: 280px;
-    margin: auto;
+.countdown-title{
+color:var(--gold);font-size:12px;
+letter-spacing:2px;margin-bottom:15px;
 }
 
-.key {
-    height: 58px;
-    border-radius: 15px;
-    border: 1px solid rgba(255,255,255,.15);
-    color: white;
-    background: rgba(255,255,255,.08);
-    font-size: 20px;
-    cursor: pointer;
-    transition: .2s;
+.countdown{display:flex;justify-content:center;gap:13px}
+
+.time-box{min-width:58px}
+
+.time-box strong{
+display:block;font-family:'Cormorant Garamond',serif;
+font-size:30px;color:var(--gold);
 }
 
-.key:active {
-    background: rgba(244,214,154,.3);
-    transform: scale(.95);
+.time-box span{
+font-size:9px;letter-spacing:1px;color:#cfc1e2;
 }
 
-.key:hover {
-    border-color: var(--gold);
+.options{
+display:grid;grid-template-columns:1fr 1fr;
+gap:13px;width:100%;max-width:420px;
 }
 
-.message {
-    min-height: 24px;
-    color: #ffb8ca;
-    font-size: 12px;
-    margin-top: 15px;
+.option{
+padding:23px 10px;border:1px solid rgba(244,214,154,.35);
+background:rgba(255,255,255,.07);
+border-radius:20px;color:white;cursor:pointer;
+transition:.3s;
 }
 
-.main-title {
-    font-size: clamp(43px, 10vw, 65px);
-    line-height: 1.05;
-    margin-bottom: 12px;
+.option:hover{
+transform:translateY(-5px);
+background:rgba(169,139,213,.18);
+border-color:var(--gold);
 }
 
-.birthday-icon {
-    font-size: 55px;
-    margin-bottom: 15px;
+.option .emoji{font-size:32px;display:block;margin-bottom:10px}
+
+.option strong{
+font-family:'Cormorant Garamond',serif;
+font-size:22px;color:var(--gold);
 }
 
-.countdown-card {
-    margin: 28px 0;
-    padding: 20px 12px;
-    width: 100%;
-    max-width: 420px;
-    border: 1px solid rgba(244,214,154,.3);
-    border-radius: 20px;
-    background: rgba(255,255,255,.06);
+.option small{
+display:block;font-size:10px;color:#d3c7e3;margin-top:5px;
 }
 
-.countdown-title {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+footer{
+margin-top:35px;font-size:11px;
+color:#c8b7d9;line-height:2;
 }
 
-.countdown {
-    display: flex;
-    justify-content: center;
-    gap: 13px;
+.content-card{
+width:100%;max-width:620px;
+padding:30px 23px;
+border:1px solid rgba(244,214,154,.35);
+border-radius:22px;background:rgba(255,255,255,.075);
+backdrop-filter:blur(12px);
+text-align:left;box-shadow:0 0 45px rgba(146,105,204,.12);
 }
 
-.time-box {
-    min-width: 58px;
+.content-card h2{
+text-align:center;font-size:37px;
+color:var(--gold);margin-bottom:20px;
 }
 
-.time-box strong {
-    display: block;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    color: var(--gold);
+.letter{
+font-size:13px;line-height:1.85;color:#f5edf9;
 }
 
-.time-box span {
-    font-size: 9px;
-    letter-spacing: 1px;
-    color: #cfc1e2;
+.letter p{margin-bottom:12px}
+
+.back-btn{
+margin-top:22px;padding:12px 28px;
+border-radius:30px;border:1px solid var(--gold);
+background:transparent;color:var(--gold);
+font-family:'Poppins',sans-serif;cursor:pointer;
 }
 
-.options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-    width: 100%;
-    max-width: 420px;
+.song-icon{
+font-size:75px;margin:15px;
+animation:musicPulse 2s infinite alternate;
 }
 
-.option {
-    padding: 23px 10px;
-    border: 1px solid rgba(244,214,154,.35);
-    background: rgba(255,255,255,.07);
-    border-radius: 20px;
-    color: white;
-    cursor: pointer;
-    transition: .3s;
+@keyframes musicPulse{
+from{transform:scale(1)}
+to{transform:scale(1.1)}
 }
 
-.option:hover {
-    transform: translateY(-5px);
-    background: rgba(169,139,213,.18);
-    border-color: var(--gold);
+.song-title{
+font-family:'Cormorant Garamond',serif;
+font-size:38px;color:var(--gold);margin-bottom:5px;
 }
 
-.option .emoji {
-    font-size: 32px;
-    display: block;
-    margin-bottom: 10px;
+.song-subtitle{
+font-size:12px;color:#d7c9e9;margin-bottom:25px;
 }
 
-.option strong {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    color: var(--gold);
+.music-btn{
+padding:13px 30px;border-radius:30px;
+border:1px solid var(--gold);
+background:rgba(244,214,154,.12);
+color:var(--gold);font-size:14px;cursor:pointer;margin:5px;
 }
 
-.option small {
-    display: block;
-    font-size: 10px;
-    color: #d3c7e3;
-    margin-top: 5px;
+/* PHOTO GALLERY */
+.gallery{
+width:100%;max-width:650px;
+margin:25px auto 0;
 }
 
-footer {
-    margin-top: 35px;
-    font-size: 11px;
-    color: #c8b7d9;
+.gallery-heading{
+font-family:'Cormorant Garamond',serif;
+font-size:35px;color:var(--gold);
+margin-bottom:8px;
 }
 
-.content-card {
-    width: 100%;
-    max-width: 620px;
-    padding: 30px 23px;
-    border: 1px solid rgba(244,214,154,.35);
-    border-radius: 22px;
-    background: rgba(255,255,255,.075);
-    backdrop-filter: blur(12px);
-    text-align: left;
-    box-shadow: 0 0 45px rgba(146,105,204,.12);
+.gallery-note{
+font-size:11px;color:#d9cce9;margin-bottom:20px;
 }
 
-.content-card h2 {
-    text-align: center;
-    font-size: 37px;
-    color: var(--gold);
-    margin-bottom: 20px;
+.photo-grid{
+display:grid;grid-template-columns:1fr 1fr;gap:14px;
 }
 
-.letter {
-    font-size: 13px;
-    line-height: 1.85;
-    color: #f5edf9;
+.photo-frame{
+padding:7px;
+border:1px solid rgba(244,214,154,.55);
+border-radius:18px;
+background:rgba(255,255,255,.08);
+box-shadow:0 0 20px rgba(244,214,154,.12);
 }
 
-.letter p {
-    margin-bottom: 12px;
+.photo-frame img{
+display:block;width:100%;height:240px;
+object-fit:cover;border-radius:12px;
 }
 
-.back-btn {
-    margin-top: 22px;
-    padding: 12px 28px;
-    border-radius: 30px;
-    border: 1px solid var(--gold);
-    background: transparent;
-    color: var(--gold);
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
+.photo-caption{
+font-family:'Cormorant Garamond',serif;
+color:var(--gold);font-size:18px;
+padding:9px 2px 3px;
 }
 
-.back-btn:hover {
-    background: rgba(244,214,154,.12);
-}
-
-.song-icon {
-    font-size: 75px;
-    margin: 15px;
-    animation: musicPulse 2s infinite alternate;
-}
-
-@keyframes musicPulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.1); }
-}
-
-.song-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    color: var(--gold);
-    margin-bottom: 5px;
-}
-
-.song-subtitle {
-    font-size: 12px;
-    color: #d7c9e9;
-    margin-bottom: 25px;
-}
-
-.music-btn {
-    padding: 13px 30px;
-    border-radius: 30px;
-    border: 1px solid var(--gold);
-    background: rgba(244,214,154,.12);
-    color: var(--gold);
-    font-size: 14px;
-    cursor: pointer;
-    margin: 5px;
-}
-
-.music-btn:hover {
-    background: rgba(244,214,154,.25);
-}
-
-@media(max-width:380px) {
-    .time-box strong { font-size: 25px; }
-    .countdown { gap: 7px; }
-    .moon { font-size: 40px; }
+@media(max-width:380px){
+.time-box strong{font-size:25px}
+.countdown{gap:7px}
+.moon{font-size:38px}
+.photo-frame img{height:190px}
 }
 </style>
 </head>
@@ -369,404 +291,288 @@ footer {
 <div class="moon">☾</div>
 
 <audio id="backgroundMusic" loop preload="auto">
-    <source src="music/A_Thousand_Years.mp3" type="audio/mpeg">
+<source src="music/A_Thousand_Years.mp3" type="audio/mpeg">
 </audio>
 
 <audio id="dedicatedMusic" preload="auto">
-    <source src="music/aal-izz-well.mp3" type="audio/mpeg">
+<source src="music/aal-izz-well.mp3" type="audio/mpeg">
 </audio>
 
 <!-- PIN SCREEN -->
 <section class="page active" id="lockPage">
+<div class="card">
+<div class="lock-icon">🔐</div>
+<h1 class="gold" style="font-size:36px">A Little Surprise</h1>
+<p class="subtitle">A MAGICAL WORLD IS WAITING FOR YOU</p>
 
-    <div class="card">
-        <div class="lock-icon">🔐</div>
+<div class="pin-display">
+<div class="pin-dot"></div>
+<div class="pin-dot"></div>
+<div class="pin-dot"></div>
+<div class="pin-dot"></div>
+</div>
 
-        <h1 class="gold" style="font-size:36px;">
-            A Little Surprise
-        </h1>
+<div class="keypad">
+<button class="key" onclick="addDigit('1')">1</button>
+<button class="key" onclick="addDigit('2')">2</button>
+<button class="key" onclick="addDigit('3')">3</button>
+<button class="key" onclick="addDigit('4')">4</button>
+<button class="key" onclick="addDigit('5')">5</button>
+<button class="key" onclick="addDigit('6')">6</button>
+<button class="key" onclick="addDigit('7')">7</button>
+<button class="key" onclick="addDigit('8')">8</button>
+<button class="key" onclick="addDigit('9')">9</button>
+<button class="key" onclick="clearPin()">⌫</button>
+<button class="key" onclick="addDigit('0')">0</button>
+<button class="key" onclick="checkPin()">✓</button>
+</div>
 
-        <p class="subtitle">
-            A MAGICAL WORLD IS WAITING FOR YOU
-        </p>
-
-        <div class="pin-display">
-            <div class="pin-dot"></div>
-            <div class="pin-dot"></div>
-            <div class="pin-dot"></div>
-            <div class="pin-dot"></div>
-        </div>
-
-        <div class="keypad">
-            <button class="key" onclick="addDigit('1')">1</button>
-            <button class="key" onclick="addDigit('2')">2</button>
-            <button class="key" onclick="addDigit('3')">3</button>
-            <button class="key" onclick="addDigit('4')">4</button>
-            <button class="key" onclick="addDigit('5')">5</button>
-            <button class="key" onclick="addDigit('6')">6</button>
-            <button class="key" onclick="addDigit('7')">7</button>
-            <button class="key" onclick="addDigit('8')">8</button>
-            <button class="key" onclick="addDigit('9')">9</button>
-            <button class="key" onclick="clearPin()">⌫</button>
-            <button class="key" onclick="addDigit('0')">0</button>
-            <button class="key" onclick="checkPin()">✓</button>
-        </div>
-
-        <div class="message" id="pinMessage"></div>
-    </div>
-
-    <footer>✨ A little magic, made with care ✨</footer>
+<div class="message" id="pinMessage"></div>
+</div>
+<footer>✨ A little magic, made with care ✨</footer>
 </section>
 
-<!-- HOME SCREEN -->
+<!-- HOME -->
 <section class="page" id="homePage">
+<div class="birthday-icon">🎂</div>
 
-    <div class="birthday-icon">🎂</div>
+<h1 class="main-title gold">
+Happy Birthday<br>Bhavya!
+</h1>
 
-    <h1 class="main-title gold">
-        Happy Birthday
-        <br>
-        Bhavya!
-    </h1>
+<p class="subtitle">WELCOME TO YOUR LITTLE MAGICAL WORLD</p>
 
-    <p class="subtitle">
-        WELCOME TO YOUR LITTLE MAGICAL WORLD
-    </p>
+<div class="countdown-card">
+<div class="countdown-title">✨ COUNTDOWN TO YOUR SPECIAL DAY ✨</div>
+<div class="countdown">
+<div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+<div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div>
+</div>
 
-    <div class="countdown-card">
-        <div class="countdown-title">
-            ✨ COUNTDOWN TO YOUR SPECIAL DAY ✨
-        </div>
+<div class="options">
+<button class="option" onclick="openLetter()">
+<span class="emoji">💌</span>
+<strong>Open Letter</strong>
+<small>A few words for you</small>
+</button>
 
-        <div class="countdown">
-            <div class="time-box">
-                <strong id="days">00</strong>
-                <span>DAYS</span>
-            </div>
+<button class="option" onclick="openSong()">
+<span class="emoji">🎵</span>
+<strong>A Song For You</strong>
+<small>A little musical surprise</small>
+</button>
+</div>
 
-            <div class="time-box">
-                <strong id="hours">00</strong>
-                <span>HOURS</span>
-            </div>
+<!-- PHOTOS -->
+<div class="gallery">
+<h2 class="gallery-heading">Little Memories ✨</h2>
+<p class="gallery-note">A few beautiful moments, saved in a little corner of magic.</p>
 
-            <div class="time-box">
-                <strong id="minutes">00</strong>
-                <span>MINUTES</span>
-            </div>
+<div class="photo-grid">
+<div class="photo-frame">
+<img src="images/Screenshot_2026-12-09-20-18-19-53_1c337646f29875672b5a61192b9010f9.jpg" alt="Bhavya in a red outfit">
+<div class="photo-caption">A lovely moment ❤️</div>
+</div>
 
-            <div class="time-box">
-                <strong id="seconds">00</strong>
-                <span>SECONDS</span>
-            </div>
-        </div>
-    </div>
+<div class="photo-frame">
+<img src="images/Screenshot_2026-12-09-20-18-29-19_1c337646f29875672b5a61192b9010f9.jpg" alt="Bhavya in a beige outfit">
+<div class="photo-caption">A little memory ✨</div>
+</div>
+</div>
+</div>
 
-    <div class="options">
-
-        <button class="option" onclick="openLetter()">
-            <span class="emoji">💌</span>
-            <strong>Open Letter</strong>
-            <small>A few words for you</small>
-        </button>
-
-        <button class="option" onclick="openSong()">
-            <span class="emoji">🎵</span>
-            <strong>A Song For You</strong>
-            <small>A little musical surprise</small>
-        </button>
-
-    </div>
-
-    <footer>
-        Made with ❤️ and lots of care.
-        <br>
-        Made by Amit Gupta 🎀
-        <br>
-        For Chhoti Don ✨
-    </footer>
-
+<footer>
+Made with ❤️ and lots of care.<br>
+Made by Amit Gupta 🎀<br>
+For Chhoti Don ✨
+</footer>
 </section>
 
-<!-- LETTER SCREEN -->
+<!-- LETTER -->
 <section class="page" id="letterPage">
+<div class="content-card">
+<h2>💌 A Letter For You</h2>
 
-    <div class="content-card">
+<div class="letter">
+<p><strong class="gold">Happy Birthday Chhoti Don! ❤️🎂</strong></p>
 
-        <h2>💌 A Letter For You</h2>
+<p>Sabse pehle toh Happy Birthday Bhavya! 🥳❤️ Yaar, pata hai mujhe kabhi-kabhi samajh nahi aata ki kya likhun, but aaj tumhara birthday hai toh socha kuch apni taraf se likhun.</p>
 
-        <div class="letter">
+<p>Tumhare saath baat karna, hasi-mazaak karna, reels share karna, padhai ki baatein aur kabhi-kabhi bina kisi matlab ke idhar-udhar ki baatein karna... ye sab mujhe genuinely bahut achha lagta hai.</p>
 
-            <p><strong class="gold">
-                Happy Birthday Chhoti Don! ❤️🎂
-            </strong></p>
+<p>Kabhi main low feel karta hoon toh tum mujhe samjhati ho, aur jab tumhara mood achha nahi hota toh meri bhi koshish rehti hai ki tumhe samjha sakun. Shayad isi wajah se tumse baat karna comfortable lagta hai, kyunki tum meri baaton ko samajhti ho.</p>
 
-            <p>
-                Sabse pehle toh Happy Birthday Bhavya! 🥳❤️
-                Yaar, pata hai mujhe kabhi-kabhi samajh nahi aata ki kya likhun,
-                but aaj tumhara birthday hai toh socha kuch apni taraf se likhun.
-            </p>
+<p>Haan, kabhi-kabhi achanak busy ho jaate hain, baatein kam ho jaati hain, lekin iska matlab ye nahi ki apnapan kam ho gaya.</p>
 
-            <p>
-                Tumhare saath baat karna, hasi-mazaak karna, reels share karna,
-                padhai ki baatein aur kabhi-kabhi bina kisi matlab ke idhar-udhar
-                ki baatein karna... ye sab mujhe genuinely bahut achha lagta hai.
-            </p>
+<p>Bas ek baat kehni thi, tum hamesha khush rehna. Apni padhai par dhyan dena, apne dreams complete karna aur kabhi khud par doubt mat karna. Life mein kitni bhi problems aayein, unka saamna karna.</p>
 
-            <p>
-                Kabhi main low feel karta hoon toh tum mujhe samjhati ho,
-                aur jab tumhara mood achha nahi hota toh meri bhi koshish
-                rehti hai ki tumhe samjha sakun. Shayad isi wajah se tumse
-                baat karna comfortable lagta hai, kyunki tum meri baaton
-                ko samajhti ho.
-            </p>
+<p>Aur haan, mujhe hamesha tumhara ye Bhaiya wala rishta aise hi bana rehna chahiye. 😂❤️</p>
 
-            <p>
-                Haan, kabhi-kabhi achanak busy ho jaate hain, baatein kam
-                ho jaati hain, lekin iska matlab ye nahi ki apnapan kam ho gaya.
-            </p>
+<p>I wish ki tumhari life mein bahut saari khushiyan aayein aur tumhe woh sab mile jo tum deserve karti ho.</p>
 
-            <p>
-                Bas ek baat kehni thi, tum hamesha khush rehna.
-                Apni padhai par dhyan dena, apne dreams complete karna
-                aur kabhi khud par doubt mat karna. Life mein kitni bhi
-                problems aayein, unka saamna karna.
-            </p>
-
-            <p>
-                Aur haan, mujhe hamesha tumhara ye Bhaiya wala rishta
-                aise hi bana rehna chahiye. 😂❤️
-            </p>
-
-            <p>
-                I wish ki tumhari life mein bahut saari khushiyan aayein
-                aur tumhe woh sab mile jo tum deserve karti ho.
-            </p>
-
-            <p>
-                Once again, Happy Birthday Bhavya! 🎂
-                <br>
-                Stay happy, stay blessed and keep smiling. ❤️🤍
-            </p>
-
-        </div>
-
-    </div>
-
-    <button class="back-btn" onclick="goHome()">
-        ← Back
-    </button>
-
+<p>Once again, Happy Birthday Bhavya! 🎂<br>Stay happy, stay blessed and keep smiling. ❤️🤍</p>
+</div>
+</div>
+<button class="back-btn" onclick="goHome()">← Back</button>
 </section>
 
-<!-- SONG SCREEN -->
+<!-- SONG -->
 <section class="page" id="songPage">
+<div class="card">
+<div class="song-icon">🎶</div>
+<h2 class="song-title">A Song For You</h2>
+<p class="song-subtitle">Because every birthday deserves a little music ✨</p>
 
-    <div class="card">
+<h2 style="font-family:'Cormorant Garamond';color:#fff;font-size:29px">
+All Is Well
+</h2>
 
-        <div class="song-icon">🎶</div>
+<p class="subtitle" style="margin-bottom:25px">FROM 3 IDIOTS ❤️</p>
 
-        <h2 class="song-title">A Song For You</h2>
+<button class="music-btn" id="playButton" onclick="toggleDedicatedMusic()">▶ Play Song</button>
+<button class="music-btn" onclick="stopDedicatedMusic()">■ Stop</button>
+</div>
 
-        <p class="song-subtitle">
-            Because every birthday deserves a little music ✨
-        </p>
-
-        <h2 style="font-family:'Cormorant Garamond';
-                   color:#fff;font-size:29px;">
-            All Is Well
-        </h2>
-
-        <p class="subtitle" style="margin-bottom:25px;">
-            FROM 3 IDIOTS ❤️
-        </p>
-
-        <button class="music-btn" id="playButton"
-                onclick="toggleDedicatedMusic()">
-            ▶ Play Song
-        </button>
-
-        <button class="music-btn" onclick="stopDedicatedMusic()">
-            ■ Stop
-        </button>
-
-    </div>
-
-    <button class="back-btn" onclick="goHome()">
-        ← Back
-    </button>
-
+<button class="back-btn" onclick="goHome()">← Back</button>
 </section>
 
 <script>
-/* CREATE STARS */
-const stars = document.getElementById("stars");
+/* STARS */
+const stars=document.getElementById("stars");
 
-for (let i = 0; i < 100; i++) {
-    const star = document.createElement("div");
-    star.className = "star";
-
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-    star.style.animationDelay = Math.random() * 4 + "s";
-    star.style.animationDuration = (2 + Math.random() * 4) + "s";
-
-    stars.appendChild(star);
+for(let i=0;i<100;i++){
+const star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.animationDelay=Math.random()*4+"s";
+star.style.animationDuration=(2+Math.random()*4)+"s";
+stars.appendChild(star);
 }
 
 /* PAGE NAVIGATION */
-function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
 
-/* PIN SYSTEM */
-let enteredPin = "";
-const correctPin = "2201";
+/* PIN */
+let enteredPin="";
+const correctPin="2201";
 
-function updateDots() {
-    const dots = document.querySelectorAll(".pin-dot");
-
-    dots.forEach((dot, index) => {
-        dot.classList.toggle("filled", index < enteredPin.length);
-    });
+function updateDots(){
+document.querySelectorAll(".pin-dot").forEach((dot,i)=>{
+dot.classList.toggle("filled",i<enteredPin.length);
+});
 }
 
-function addDigit(number) {
-    if (enteredPin.length >= 4) return;
-
-    enteredPin += number;
-    updateDots();
-
-    if (enteredPin.length === 4) {
-        setTimeout(checkPin, 200);
-    }
+function addDigit(number){
+if(enteredPin.length>=4)return;
+enteredPin+=number;
+updateDots();
+if(enteredPin.length===4)setTimeout(checkPin,200);
 }
 
-function clearPin() {
-    enteredPin = "";
-    updateDots();
-    document.getElementById("pinMessage").textContent = "";
+function clearPin(){
+enteredPin="";
+updateDots();
+document.getElementById("pinMessage").textContent="";
 }
 
-function checkPin() {
-    if (enteredPin === correctPin) {
+function checkPin(){
+if(enteredPin===correctPin){
+document.getElementById("pinMessage").textContent="";
+showPage("homePage");
 
-        document.getElementById("pinMessage").textContent = "";
-
-        showPage("homePage");
-
-        const bg = document.getElementById("backgroundMusic");
-
-        bg.volume = 0.45;
-
-        bg.play().catch(() => {
-            console.log("Background music needs manual playback.");
-        });
-
-    } else {
-
-        document.getElementById("pinMessage").textContent =
-            "Oops! Wrong passcode. Try again ❤️";
-
-        enteredPin = "";
-        updateDots();
-    }
+const bg=document.getElementById("backgroundMusic");
+bg.volume=.45;
+bg.play().catch(()=>{});
+}else{
+document.getElementById("pinMessage").textContent="Oops! Wrong passcode. Try again ❤️";
+enteredPin="";
+updateDots();
+}
 }
 
 /* LETTER */
-function openLetter() {
-    showPage("letterPage");
+function openLetter(){
+showPage("letterPage");
 }
 
 /* SONG */
-let backgroundWasPlaying = false;
+let backgroundWasPlaying=false;
 
-function openSong() {
-    const bg = document.getElementById("backgroundMusic");
-
-    backgroundWasPlaying = !bg.paused;
-
-    bg.pause();
-
-    showPage("songPage");
+function openSong(){
+const bg=document.getElementById("backgroundMusic");
+backgroundWasPlaying=!bg.paused;
+bg.pause();
+showPage("songPage");
 }
 
-function toggleDedicatedMusic() {
-    const song = document.getElementById("dedicatedMusic");
-    const button = document.getElementById("playButton");
+function toggleDedicatedMusic(){
+const song=document.getElementById("dedicatedMusic");
+const button=document.getElementById("playButton");
 
-    if (song.paused) {
-        song.play().then(() => {
-            button.textContent = "❚❚ Pause Song";
-        }).catch(() => {
-            button.textContent = "▶ Play Song";
-            alert("Song play nahi ho pa raha. Music file check karo.");
-        });
-    } else {
-        song.pause();
-        button.textContent = "▶ Play Song";
-    }
+if(song.paused){
+song.play().then(()=>{
+button.textContent="❚❚ Pause Song";
+}).catch(()=>{
+alert("Song play nahi ho pa raha. Music file check karo.");
+});
+}else{
+song.pause();
+button.textContent="▶ Play Song";
+}
 }
 
-function stopDedicatedMusic() {
-    const song = document.getElementById("dedicatedMusic");
-
-    song.pause();
-    song.currentTime = 0;
-
-    document.getElementById("playButton").textContent = "▶ Play Song";
+function stopDedicatedMusic(){
+const song=document.getElementById("dedicatedMusic");
+song.pause();
+song.currentTime=0;
+document.getElementById("playButton").textContent="▶ Play Song";
 }
 
-/* BACK BUTTON */
-function goHome() {
-    const song = document.getElementById("dedicatedMusic");
-    const bg = document.getElementById("backgroundMusic");
+function goHome(){
+const song=document.getElementById("dedicatedMusic");
+const bg=document.getElementById("backgroundMusic");
 
-    song.pause();
-    song.currentTime = 0;
+song.pause();
+song.currentTime=0;
+document.getElementById("playButton").textContent="▶ Play Song";
 
-    document.getElementById("playButton").textContent = "▶ Play Song";
+showPage("homePage");
 
-    showPage("homePage");
-
-    if (backgroundWasPlaying) {
-        bg.play().catch(() => {});
-    }
+if(backgroundWasPlaying){
+bg.play().catch(()=>{});
 }
+}
+
+document.getElementById("dedicatedMusic").addEventListener("ended",()=>{
+document.getElementById("playButton").textContent="▶ Play Song";
+});
 
 /* COUNTDOWN */
-function updateCountdown() {
+function updateCountdown(){
+const birthday=new Date("2027-01-22T00:00:00+05:30");
+const now=new Date();
+let difference=Math.max(0,birthday-now);
 
-    // 22 January 2027, 12:00 AM (India time)
-    const birthday = new Date("2027-01-22T00:00:00+05:30");
+const days=Math.floor(difference/(1000*60*60*24));
+const hours=Math.floor((difference/(1000*60*60))%24);
+const minutes=Math.floor((difference/(1000*60))%60);
+const seconds=Math.floor((difference/1000)%60);
 
-    const now = new Date();
-
-    let difference = birthday - now;
-
-    if (difference < 0) difference = 0;
-
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
-
-    document.getElementById("days").textContent = days;
-    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+document.getElementById("days").textContent=days;
+document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
-
-/* RESET AUDIO IF SONG ENDS */
-document.getElementById("dedicatedMusic").addEventListener("ended", () => {
-    document.getElementById("playButton").textContent = "▶ Play Song";
-});
+setInterval(updateCountdown,1000);
 </script>
 
 </body>
